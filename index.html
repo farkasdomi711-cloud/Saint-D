@@ -311,6 +311,40 @@ html:root main .identity .primary{display:block;width:100%;padding:17px 6px;marg
  #theme{left:var(--inset-icon);right:auto;top:62px;width:44px;min-width:44px;height:44px}
  nav>.item[href="#about"],nav>.item[href="#gallery"]{width:calc(55% - 88px - 2 * var(--inset-icon));margin-inline:calc(44px + var(--inset-icon) - 5vw)}
 }
+/* The two halves of the wishlist star meet at the centre of the message. */
+#notice:has(.wishFlash){width:max-content;background:none;padding:0;bottom:max(5vh,calc(env(safe-area-inset-bottom,0px) + 18px))}
+.wishFlash{
+ --span:min(248px,calc(100vw - 76px));--duration:3.2s;
+ display:flex;align-items:center;justify-content:center;width:max-content;
+ filter:drop-shadow(0 2px 3px #0009) drop-shadow(0 0 7px #ffffff42);
+ animation:wishAppear var(--duration) both
+}
+.wishFlash>.facet{display:block;width:26px;height:52px;flex:none;color:#ccc;overflow:hidden}
+.wishFold{
+ width:var(--span);overflow:hidden;display:flex;justify-content:center;align-items:center;
+ background:linear-gradient(180deg,#242426,#080809 26%,#101011 74%,#242426);
+ clip-path:polygon(0 0,7% 9%,50% 9%,93% 9%,100% 0,100% 100%,93% 91%,7% 91%,0 100%);
+ animation:wishSpread var(--duration) cubic-bezier(.68,0,.18,1) both
+}
+.wishWords{
+ width:var(--span);flex:none;position:relative;padding:16px 6px;
+ color:#f8f6f1;font:600 clamp(9px,2.7vw,11px)/1.4 Helvetica,Arial,sans-serif;
+ text-transform:uppercase;letter-spacing:.14em;text-indent:.14em;
+ animation:wishReveal var(--duration) both
+}
+.wishWords small{display:block;font-size:9px;font-weight:400;letter-spacing:.09em;color:#d4d2cc}
+.wishWords:before,.wishWords:after{
+ content:"";position:absolute;left:2%;right:2%;height:1px;
+ background:linear-gradient(90deg,transparent,#ddd 10%,#686868 35%,#fff 50%,#686868 65%,#ddd 90%,transparent)
+}
+.wishWords:before{top:8px}.wishWords:after{bottom:8px}
+@keyframes wishAppear{
+ 0%,100%{opacity:0;transform:scale(.35) rotate(-35deg)}
+ 8%,92%{opacity:1;transform:scale(1) rotate(0)}
+}
+@keyframes wishSpread{0%,10%,90%,100%{width:0}27%,73%{width:var(--span)}}
+@keyframes wishReveal{0%,18%,82%,100%{opacity:0}27%,73%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.wishFlash,.wishFold,.wishWords{animation:none}}
 </style></head><body><div id="base-layer" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="steel" x2="90%" y2="35%"><stop offset="0.0" stop-color="#181716"/><stop offset="0.125" stop-color="#ffffff"/><stop offset="0.25" stop-color="#75736f"/><stop offset="0.375" stop-color="#191916"/><stop offset="0.5" stop-color="#cccbc8"/><stop offset="0.625" stop-color="#ffffff"/><stop offset="0.75" stop-color="#444340"/><stop offset="0.875" stop-color="#bdbbb8"/><stop offset="1.0" stop-color="#181818"/></linearGradient><g id="facet"><path d="M0 -50 13 -13 50 0H0Z" fill="url(#steel)"/><path d="M0 -50 13 -13 0 0Z" fill="#222"/><path d="M0 -50V0L50 0" stroke="white" fill="none" stroke-width="1"/></g><g id="star"><use href="#facet" transform="rotate(0)"/><use href="#facet" transform="rotate(90)"/><use href="#facet" transform="rotate(180)"/><use href="#facet" transform="rotate(270)"/></g><g id="cross"><g transform="rotate(0) scale(1.1 0.9)"><path d="M0 0Q4 -11 10 -18Q4 -27 0 -40Q-4 -27 -10 -18Q-4 -11 0 0Z" stroke-width="1.25" fill="url(#steel)"/><path d="M0 -39L-6 -18 0 -2 0 -39 7 -18 0 -22" fill="#161515" stroke="none"/><path d="M0 -39V-1M-9 -18L0 -22 9 -18" stroke="#fff" stroke-width=".8"/></g><g transform="rotate(90) scale(1.0 0.825)"><path d="M0 0Q4 -11 10 -18Q4 -27 0 -40Q-4 -27 -10 -18Q-4 -11 0 0Z" stroke-width="1.25" fill="url(#steel)"/><path d="M0 -39L-6 -18 0 -2 0 -39 7 -18 0 -22" fill="#161515" stroke="none"/><path d="M0 -39V-1M-9 -18L0 -22 9 -18" stroke="#fff" stroke-width=".8"/></g><g transform="rotate(180) scale(1.1 1.625)"><path d="M0 0Q4 -11 10 -18Q4 -27 0 -40Q-4 -27 -10 -18Q-4 -11 0 0Z" stroke-width="1.25" fill="url(#steel)"/><path d="M0 -39L-6 -18 0 -2 0 -39 7 -18 0 -22" fill="#161515" stroke="none"/><path d="M0 -39V-1M-9 -18L0 -22 9 -18" stroke="#fff" stroke-width=".8"/></g><g transform="rotate(270) scale(1.0 0.825)"><path d="M0 0Q4 -11 10 -18Q4 -27 0 -40Q-4 -27 -10 -18Q-4 -11 0 0Z" stroke-width="1.25" fill="url(#steel)"/><path d="M0 -39L-6 -18 0 -2 0 -39 7 -18 0 -22" fill="#161515" stroke="none"/><path d="M0 -39V-1M-9 -18L0 -22 9 -18" stroke="#fff" stroke-width=".8"/></g><path d="M0 -6 6 0 0 6 -6 0Z" fill="#480f18" stroke-width="1"/></g><g id="crest"><use href="#star" transform="translate(-25 -21) scale(.46)"/><use href="#star" transform="translate(25 -21) scale(.46)"/><use href="#cross" transform="translate(-33 17) scale(.46)"/><use href="#cross" transform="translate(0 6) scale(.46)"/><use href="#cross" transform="translate(33 17) scale(.46)"/></g><linearGradient id="taper" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
 <g id="tracer" fill="none" stroke="url(#taper)" stroke-width=".85"><path d="M0 -300V-98 M0 -70V-44"/><path d="M0 -235 Q0 -142 -10 -105 Q-15 -84 0 -75 Q15 -84 10 -105 Q0 -142 0 -235" opacity=".55"/><path d="M0 -71 Q-18 -60 -7 -53 Q1 -49 0 -68 Q18 -60 7 -53 Q-1 -49 0 -68"/></g>
@@ -318,7 +352,7 @@ html:root main .identity .primary{display:block;width:100%;padding:17px 6px;marg
 <svg class="edge left" aria-hidden="true" viewBox="-30 -300 60 600"><use href="#finial"/></svg><svg class="edge right" aria-hidden="true" viewBox="-30 -300 60 600"><g stroke="currentColor" stroke-width="1.5" fill="none">
 <g class="wing upper"><use href="#tracer"/><use href="#star" transform="translate(0 -85) scale(.24)"/></g>
 <g class="wing lower"><use href="#tracer" transform="scale(1 -1)"/><use href="#star" transform="translate(0 85) scale(.24)"/></g>
-<use href="#cross" transform="translate(0 -10) scale(.71)"/></g></svg><button id="theme" type="button" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 0 0 20Z" fill="currentColor"/><path d="M16.5 8l.9 3.1L20 12l-2.6.9-.9 3.1-.9-3.1L13 12l2.6-.9Z" fill="currentColor" stroke="none"/></svg><span>Light</span></button><nav aria-label="Main"></nav><main></main><div role="status" id="notice"></div><dialog aria-label="Enlarged image"><button aria-label="Close">×</button><div></div></dialog>
+<use href="#cross" transform="translate(0 -10) scale(.71)"/></g></svg><button id="theme" type="button" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 0 0 20Z" fill="currentColor"/><path d="M16.5 8l.9 3.1L20 12l-2.6.9-.9 3.1-.9-3.1L13 12l2.6-.9Z" fill="currentColor" stroke="none"/></svg><span>Light</span></button><nav aria-label="Main"></nav><main></main><div role="status" aria-atomic="true" id="notice"></div><dialog aria-label="Enlarged image"><button aria-label="Close">×</button><div></div></dialog>
 <script>
 const $=q=>document.querySelector(q),main=$('main'),dlg=$('dialog')
 const art=(id,box)=>'<svg class="facet" aria-hidden="true" viewBox="'+box+'" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><use href="#'+id+'"/></svg>'
@@ -356,7 +390,24 @@ if(typeof demo!=='string'||!/^\w[\w.-]{0,30}@example\.com$/.test(demo))demo=null
 if(demo&&read('people',[]).includes(demo))user={email:demo}
 function key(){return user?'saved.'+user.email:'guest'}
 let saved=cleanIds(read(key(),[]))
-function feedback(t){const note=$('#notice');note.textContent=t;clearTimeout(feedback.time);feedback.time=setTimeout(()=>note.textContent='',3600)}
+function feedback(t,wishlist=false){
+ const note=$('#notice')
+ clearTimeout(feedback.time)
+ if(wishlist){
+  const flash=document.createElement('div')
+  flash.className='wishFlash'
+  flash.innerHTML=art('star','-52 -52 52 104')+'<div class="wishFold"><div class="wishWords"></div></div>'+art('star','0 -52 52 104')
+  const words=flash.querySelector('.wishWords')
+  words.textContent=t
+  if(!storageOK&&!client){
+   const hint=document.createElement('small')
+   hint.textContent='This session only'
+   words.append(hint)
+  }
+  note.replaceChildren(flash)
+ }else note.textContent=t
+ feedback.time=setTimeout(()=>note.replaceChildren(),wishlist?3300:3600)
+}
 function badges(){
  const icon=$('.memberIcon'),wish=$('.wishIcon')
  icon.href=user?'#account':'#login'
@@ -387,7 +438,7 @@ async function togglePiece(i){
  }
  if(preview||!user)write(key(),saved)
  if(location.hash==='#wishlist')render()
- badges();feedback((saved.includes(i)?'Saved to wishlist':'Removed from wishlist')+(!storageOK&&!client?' · This session only':''))
+ badges();feedback(saved.includes(i)?'Added to wishlist':'Removed from wishlist',true)
 }
 main.addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b){e.preventDefault();togglePiece(+b.dataset.save)}})
 function wishlist(){
