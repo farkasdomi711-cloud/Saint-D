@@ -1,4 +1,3 @@
-
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saint Dominique&rsquo;s</title>
 <style>
 *{box-sizing:border-box}
@@ -123,11 +122,53 @@ nav>.item>.facet,#toggle>.facet{filter:drop-shadow(0 0 3px #dce6ff42)}
 @keyframes part{from{transform:translateX(0)}to{transform:translateX(var(--travel))}}
 html:has(#entrance[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){#entrance *{animation:none!important}}
+
+body.deck{overflow:hidden;--eh:min(64svh,650px,86vw)}
+.deck main{position:fixed;inset:0;width:100%;max-width:none;padding:0;margin:0}
+#pages{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+#pages::-webkit-scrollbar{display:none}
+#pages section{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;align-items:center;justify-content:center}
+#pages .cover{position:absolute;top:50%;transform:translateY(-50%)}
+.deck nav{background:linear-gradient(#080808ed,transparent)}
+
+.deck .edge{height:var(--eh)}
+.deck .left{z-index:1;pointer-events:all;touch-action:none;cursor:default}
+.rail{position:fixed;top:50%;height:var(--eh);width:max(48px,calc(var(--eh)*.11));transform:translateY(-50%);pointer-events:none;right:calc(3vw + var(--eh)*.05);translate:50% 0}
+.rail button{pointer-events:auto;position:absolute;left:0;width:100%;height:29%;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.rail button:first-child{bottom:56%}
+.rail button:last-child{top:56%}
+.rail button:disabled{cursor:default}
+.rail button:focus-visible{outline:none}
+.edge .wing{transform-box:view-box;transform-origin:center;transition:opacity .32s,filter .32s,transform .32s}
+.deck:has(.rail button:first-child:disabled) .upper,.deck:has(.rail button:last-child:disabled) .lower{opacity:.42}
+.deck:has(.rail button:first-child:enabled:is(:hover,:focus-visible,:active)) .upper,
+.deck:has(.rail button:last-child:enabled:is(:hover,:focus-visible,:active)) .lower{
+ filter:brightness(1.9) drop-shadow(0 0 2px #fff) drop-shadow(0 0 7px #dceaffbb);
+ transform:scaleX(1.22) scaleY(1.035)}
+.deck:has(.rail button:first-child:enabled:is(:hover,:focus-visible,:active)) .upper use,
+.deck:has(.rail button:last-child:enabled:is(:hover,:focus-visible,:active)) .lower use{color:white}
+@media(max-width:650px){.rail{right:1vw;translate:0 0}.deck .right{right:calc(1vw + 24px - var(--eh)*.05)}}
+.dots{position:fixed;right:calc(3vw + var(--eh)*.05 - 15px);bottom:4vh;display:grid}
+.dots button{width:30px;height:24px;display:grid;place-items:center}
+.dots button:before{content:'';width:5px;height:5px;border:1px solid #aaa;border-radius:50%}
+.dots button[aria-current]:before{background:white;border-color:white;box-shadow:0 0 9px #fff9}
+.study{padding-top:85px;width:75%;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;text-align:left}
+.study .pic{max-width:60svh;justify-self:end;box-shadow:0 15px 70px #0007}
+.study h2{font-size:clamp(28px,4.1vw,76px);letter-spacing:-.05em;line-height:1.04}
+.study p{margin:18px 0;font-size:clamp(14px,1.15vw,19px)}
+.study a,.study button{display:inline-block;text-transform:uppercase;letter-spacing:.1em;font-size:11px;border-bottom:1px solid #999;padding:7px 0;margin:6px 16px 0 0}
+.study .sub{margin:0}
+@media(max-width:980px){.study{padding-top:125px}}
+@media(max-width:650px){body.deck{--eh:min(45svh,73vw)}.dots{right:0}.study{display:flex;flex-direction:column;gap:14px;padding-top:146px;width:76%;text-align:center}.study .pic{width:min(35svh,72vw)}.study p{display:none}.study h2{text-align:center;margin:10px 0}.study a,.study button{font-size:10px;margin:0 5px}.study .sub{font-size:9px}}
+@media(max-height:600px){.study p,.study .sub{display:none}.study .pic{max-width:31svh}.study h2{font-size:22px;margin:4px 0}.dots{bottom:1vh}.dots button{height:18px}}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="steel" x2="90%" y2="35%"><stop offset="0.0" stop-color="#181716"/><stop offset="0.125" stop-color="#ffffff"/><stop offset="0.25" stop-color="#75736f"/><stop offset="0.375" stop-color="#191916"/><stop offset="0.5" stop-color="#cccbc8"/><stop offset="0.625" stop-color="#ffffff"/><stop offset="0.75" stop-color="#444340"/><stop offset="0.875" stop-color="#bdbbb8"/><stop offset="1.0" stop-color="#181818"/></linearGradient><g id="facet"><path d="M0 -50 13 -13 50 0H0Z" fill="url(#steel)"/><path d="M0 -50 13 -13 0 0Z" fill="#222"/><path d="M0 -50V0L50 0" stroke="white" fill="none" stroke-width="1"/></g><g id="star"><use href="#facet" transform="rotate(0)"/><use href="#facet" transform="rotate(90)"/><use href="#facet" transform="rotate(180)"/><use href="#facet" transform="rotate(270)"/></g><g id="cross"><g transform="rotate(0) scale(1.1 0.9)"><path d="M0 0Q4 -11 10 -18Q4 -27 0 -40Q-4 -27 -10 -18Q-4 -11 0 0Z" stroke-width="1.25" fill="url(#steel)"/><path d="M0 -39L-6 -18 0 -2 0 -39 7 -18 0 -22" fill="#161515" stroke="none"/><path d="M0 -39V-1M-9 -18L0 -22 9 -18" stroke="#fff" stroke-width=".8"/></g><g transform="rotate(90) scale(1.0 0.825)"><path d="M0 0Q4 -11 10 -18Q4 -27 0 -40Q-4 -27 -10 -18Q-4 -11 0 0Z" stroke-width="1.25" fill="url(#steel)"/><path d="M0 -39L-6 -18 0 -2 0 -39 7 -18 0 -22" fill="#161515" stroke="none"/><path d="M0 -39V-1M-9 -18L0 -22 9 -18" stroke="#fff" stroke-width=".8"/></g><g transform="rotate(180) scale(1.1 1.625)"><path d="M0 0Q4 -11 10 -18Q4 -27 0 -40Q-4 -27 -10 -18Q-4 -11 0 0Z" stroke-width="1.25" fill="url(#steel)"/><path d="M0 -39L-6 -18 0 -2 0 -39 7 -18 0 -22" fill="#161515" stroke="none"/><path d="M0 -39V-1M-9 -18L0 -22 9 -18" stroke="#fff" stroke-width=".8"/></g><g transform="rotate(270) scale(1.0 0.825)"><path d="M0 0Q4 -11 10 -18Q4 -27 0 -40Q-4 -27 -10 -18Q-4 -11 0 0Z" stroke-width="1.25" fill="url(#steel)"/><path d="M0 -39L-6 -18 0 -2 0 -39 7 -18 0 -22" fill="#161515" stroke="none"/><path d="M0 -39V-1M-9 -18L0 -22 9 -18" stroke="#fff" stroke-width=".8"/></g><path d="M0 -6 6 0 0 6 -6 0Z" fill="#480f18" stroke-width="1"/></g><g id="crest"><use href="#star" transform="translate(-25 -21) scale(.46)"/><use href="#star" transform="translate(25 -21) scale(.46)"/><use href="#cross" transform="translate(-33 17) scale(.46)"/><use href="#cross" transform="translate(0 6) scale(.46)"/><use href="#cross" transform="translate(33 17) scale(.46)"/></g><linearGradient id="taper" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
 <g id="tracer" fill="none" stroke="url(#taper)" stroke-width=".85"><path d="M0 -300V-98 M0 -70V-44"/><path d="M0 -235 Q0 -142 -10 -105 Q-15 -84 0 -75 Q15 -84 10 -105 Q0 -142 0 -235" opacity=".55"/><path d="M0 -71 Q-18 -60 -7 -53 Q1 -49 0 -68 Q18 -60 7 -53 Q-1 -49 0 -68"/></g>
 <g id="finial" stroke="currentColor" stroke-width="1.5" fill="none"><use href="#tracer"/><use href="#tracer" transform="scale(1 -1)"/><use href="#star" transform="translate(0 -85) scale(.24)"/><use href="#star" transform="translate(0 85) scale(.24)"/><use href="#cross" transform="translate(0 -10) scale(.71)"/></g></defs></svg>
-<svg class="edge left" aria-hidden="true" viewBox="-30 -300 60 600"><use href="#finial"/></svg><svg class="edge right" aria-hidden="true" viewBox="-30 -300 60 600"><use href="#finial"/></svg><nav aria-label="Main"></nav><main></main><dialog aria-label="Enlarged image"><button aria-label="Close">×</button><div></div></dialog>
+<svg class="edge left" aria-hidden="true" viewBox="-30 -300 60 600"><use href="#finial"/></svg><svg class="edge right" aria-hidden="true" viewBox="-30 -300 60 600"><g stroke="currentColor" stroke-width="1.5" fill="none">
+<g class="wing upper"><use href="#tracer"/><use href="#star" transform="translate(0 -85) scale(.24)"/></g>
+<g class="wing lower"><use href="#tracer" transform="scale(1 -1)"/><use href="#star" transform="translate(0 85) scale(.24)"/></g>
+<use href="#cross" transform="translate(0 -10) scale(.71)"/></g></svg><nav aria-label="Main"></nav><main></main><dialog aria-label="Enlarged image"><button aria-label="Close">×</button><div></div></dialog>
 <script>
 const $=q=>document.querySelector(q),main=$('main'),dlg=$('dialog')
 const art=(id,box)=>'<svg class="facet" aria-hidden="true" viewBox="'+box+'" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><use href="#'+id+'"/></svg>'
@@ -148,7 +189,38 @@ $('nav').insertAdjacentHTML('beforeend','<div class="filigree" aria-hidden="true
 const divider='<div class="divider" aria-hidden="true"><svg viewBox="-180 -23 360 46" fill="none" stroke="currentColor" stroke-width="2.1"><use href="#topvine"/><use href="#topvine" transform="scale(-1 1)"/><path fill="currentColor" d="M0 -17 4 -4 15 0 4 4 0 17 -4 4 -15 0 -4 -4Z"/></svg></div>'
 menu.querySelectorAll('a + a').forEach(el=>el.insertAdjacentHTML('beforebegin',divider))
 const soon='<div class="cover"><h1 id="soon">Coming Soon</h1><div class="sub">Made in Hungary</div></div>'
-function render(){
+
+function deck(){
+ document.body.classList.add('deck')
+ const labels=['Coming soon',...names]
+ const rails='<div class="rail"><button aria-label="Previous page" data-step="-1"></button><button aria-label="Next page" data-step="1"></button></div>'
+ main.innerHTML='<div id="pages"><section>'+soon+'</section>'+names.map((n,i)=>'<section><div class="study">'+pic(i)+'<div><div class="sub">Design study &nbsp; / &nbsp; 0'+(i+1)+'</div><h2>'+n+'</h2><p>'+stories[i]+'</p><button class="swap">Vision board</button><a href="#piece'+i+'">View piece ↗</a></div></div></section>').join('')+'</div>'+rails+'<div class="dots">'+labels.map(t=>'<button aria-label="'+t+'"></button>').join('')+'</div>'
+ const pages=$('#pages'),dots=[...main.querySelectorAll('.dots button')],arrows=[...main.querySelectorAll('.rail button')]
+ let current=0
+ function sync(){
+ current=Math.round(pages.scrollTop/pages.clientHeight)
+ dots.forEach((b,i)=>{if(i===current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})
+ arrows.forEach(b=>b.disabled=current+Number(b.dataset.step)<0||current+Number(b.dataset.step)>=labels.length)
+ }
+ function go(i){pages.scrollTo({top:i*pages.clientHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+ dots.forEach((b,i)=>b.onclick=()=>go(i))
+ arrows.forEach(b=>b.onclick=()=>go(current+Number(b.dataset.step)))
+ pages.onscroll=sync
+ sync()
+ main.querySelectorAll('.swap').forEach((b,i)=>b.onclick=()=>{
+ const el=b.closest('.study').querySelector('.pic'),on=el.classList.toggle('board')
+ b.textContent=on?'Outfit photo':'Vision board'
+ el.setAttribute('aria-label',names[i]+(on?' vision board':' styling study'))
+ })
+ home.addEventListener('click',e=>{if(!e.defaultPrevented)go(0)},{signal:pageEvents.signal})
+ window.addEventListener('keydown',e=>{
+ if(!menu.hidden||document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return
+ let n=({ArrowUp:current-1,ArrowDown:current+1,PageUp:current-1,PageDown:current+1,Home:0,End:3})[e.key]
+ if(n!==undefined){e.preventDefault();go(n)}
+ },{signal:pageEvents.signal})
+}
+let pageEvents
+function render(){pageEvents?.abort();pageEvents=new AbortController();document.body.classList.remove('deck');
 let r=location.hash.slice(1)||'start',i=['piece0','piece1','piece2'].indexOf(r)
 closeMenu();if(dlg.open)dlg.close()
 document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+r&&a!==home))
@@ -157,7 +229,7 @@ else if(i>=0)main.innerHTML='<h1>'+names[i]+'</h1><p>'+stories[i]+'</p><div clas
 else if(['gallery','collection','men','women','fall','summer','jewelry'].includes(r)){
 let grid=r==='gallery',ids=({men:[1,2],women:[0],summer:[],jewelry:[]})[r]||[0,1,2]
 main.innerHTML='<h1>'+r[0].toUpperCase()+r.slice(1)+'</h1>'+(ids.length?'<div class="sub">'+(grid?'Outfit studies · AI imagery':r==='collection'?'Stories & vision boards':'Preview · Coming soon')+'</div><div class="grid">'+ids.map(j=>grid?'<div><button style="width:100%" data-zoom>'+pic(j)+'</button><a href="#piece'+j+'"><h2>'+names[j]+' ↗</h2></a></div>':'<a href="#piece'+j+'">'+pic(j,r==='collection')+'<h2>'+names[j]+'</h2></a>').join('')+'</div>':'<p>Coming soon...</p><a class="back" href="#collection">Explore the collection</a>')
-}else main.innerHTML=soon
+}else deck()
 main.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{dlg.querySelector('div').innerHTML=b.innerHTML;dlg.showModal()})
 
 scrollTo(0,0)}
